@@ -67,6 +67,8 @@ const brief = {
   teks: String(utama.content || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 4000),
   url_en: tautan(en) || tautan(id),
   url_id: tautan(id) || tautan(en),
+  link_linkedin: `${tautan(en) || tautan(id)}?utm_source=linkedin&utm_medium=social&utm_campaign=n8n_publish`,
+  link_fb: `${tautan(id) || tautan(en)}?utm_source=facebook&utm_medium=social&utm_campaign=n8n_publish`,
   cover: utama.image && !/^https?:\/\//i.test(utama.image) ? `${ARTIKEL}${utama.image}` : utama.image,
   repo: '', berkas_md: [], dilewat: [],
 };

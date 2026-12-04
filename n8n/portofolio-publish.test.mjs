@@ -2852,6 +2852,49 @@ test("cover relatif dari API diberi prefiks, bukan diteruskan mentah", () => {
   assert.equal(jalankanBrief(null), null, "tanpa gambar tetap null, bukan URL kosong");
 });
 
+test("tautan di caption LinkedIn/FB membawa UTM, url_en/url_id tetap polos", () => {
+  // Klik dari aplikasi LinkedIn/FB di HP sering tercatat "Direct" di Analytics. UTM di
+  // tautan caption yang membuat sumbernya tetap kelihatan.
+  const kode = byName["Siapkan brief"].parameters.jsCode;
+  const palsu = {
+    Webhook: {
+      json: {
+        body: {
+          new_folders: ["f"],
+          repo: "a/b",
+          articles: [
+            { id: "f", locale: "id", title: "T", excerpt: "E", tags: [], content: "<p>x</p>" },
+            { id: "f", locale: "en", title: "T", excerpt: "E", tags: [], content: "<p>x</p>" },
+          ],
+        },
+      },
+    },
+    Kredensial: { json: { site_url: "https://situs.contoh/", article_api_url: "https://api.contoh" } },
+  };
+  const $ = (n) => ({
+    first: () => palsu[n],
+    all: () => [
+      { json: { data: { id: "f", locale: "id", slug: "s-id" } } },
+      { json: { data: { id: "f", locale: "en", slug: "s-en" } } },
+    ],
+  });
+  const b = new Function("$", kode)($)[0].json;
+  assert.equal(b.url_en, "https://situs.contoh/en/articles/s-en", "url_en harus polos");
+  assert.equal(b.url_id, "https://situs.contoh/id/articles/s-id", "url_id harus polos");
+  assert.equal(
+    b.link_linkedin,
+    "https://situs.contoh/en/articles/s-en?utm_source=linkedin&utm_medium=social&utm_campaign=n8n_publish"
+  );
+  assert.equal(
+    b.link_fb,
+    "https://situs.contoh/id/articles/s-id?utm_source=facebook&utm_medium=social&utm_campaign=n8n_publish"
+  );
+
+  const prompt = fs.readFileSync(new URL("./src/prompt-copy.txt", import.meta.url), "utf8");
+  assert.match(prompt, /Tutup dengan baris berisi persis: \{\{ \$\('Siapkan brief'\)\.first\(\)\.json\.link_linkedin \}\}/);
+  assert.match(prompt, /Baca lengkapnya: \{\{ \$\('Siapkan brief'\)\.first\(\)\.json\.link_fb \}\}/);
+});
+
 test("lapisan foto dipotong pembungkusnya, lapisan teks tidak", () => {
   // transform:scale tidak mengubah layout tapi TETAP menambah scrollable overflow.
   // Zoom 1.12 pada foto setinggi kanvas bikin render-svc mengukur 1431px dan membalas
