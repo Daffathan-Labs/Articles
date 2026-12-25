@@ -1,10 +1,13 @@
 <!-- title: Mengatasi Error "Invalid Parameter" pada Carousel Threads API -->
 <!-- excerpt: Aku baru saja memperbaiki masalah gagalnya posting carousel di Threads melalui n8n. Ternyata, masalahnya ada pada timing proses API yang belum selesai. -->
+<!-- image: https://raw.githubusercontent.com/Daffathan-Labs/Articles/main/articles/threads-carousel-invalid-parameter/hero.jpg -->
 <!-- date: 2026-12-25 -->
 <!-- posting_date: 2026-12-25 -->
 <!-- tags: n8n, Threads API, Automation, Debugging, API Error -->
 
 # Mengatasi Error "Invalid Parameter" pada Carousel Threads API
+
+<img width="800" alt="Mengatasi Error &quot;Invalid Parameter&quot; pada Carousel Threads API" src="https://raw.githubusercontent.com/Daffathan-Labs/Articles/main/articles/threads-carousel-invalid-parameter/hero.jpg" />
 
 Beberapa hari lalu aku lagi asik mengecek log workflow n8n dan nemu sesuatu yang nggak beres. Ada satu eksekusi yang hasilnya nggak sempurna. Kalau kalian lihat detailnya, sebenarnya hampir semua proses berjalan lancar tanpa kendala. Node untuk posting ke Instagram, Facebook, LinkedIn, dan TikTok semuanya sukses besar di dalam satu rangkaian workflow yang sama.
 
