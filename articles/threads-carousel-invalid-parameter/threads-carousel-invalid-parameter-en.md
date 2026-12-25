@@ -1,10 +1,13 @@
 <!-- title: Fixing the "Invalid Parameter" Error in the Threads API Carousel -->
 <!-- excerpt: I recently fixed a failed carousel posting issue on Threads via n8n. The problem was caused by the timing of the API process. -->
+<!-- image: https://raw.githubusercontent.com/Daffathan-Labs/Articles/main/articles/threads-carousel-invalid-parameter/hero.jpg -->
 <!-- date: 2026-12-25 -->
 <!-- posting_date: 2026-12-25 -->
 <!-- tags: n8n, Threads API, Automation, Debugging, API Error -->
 
 # Fixing the "Invalid Parameter" Error in the Threads API Carousel
+
+<img width="800" alt="Fixing the &quot;Invalid Parameter&quot; Error in the Threads API Carousel" src="https://raw.githubusercontent.com/Daffathan-Labs/Articles/main/articles/threads-carousel-invalid-parameter/hero.jpg" />
 
 A few days ago, I was checking my n8n workflow logs and noticed something was wrong. One execution didn't complete properly. While the nodes for Instagram, Facebook, LinkedIn, and TikTok were all successful within the same workflow, the Threads node failed. It showed the error message: `Threads me/threads: Invalid parameter`.
 
