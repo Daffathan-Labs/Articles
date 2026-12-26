@@ -36,6 +36,9 @@ const dataUri = (f, mime) =>
 const GEMINI_CRED = {
   googlePalmApi: { id: 'tpUqnrdzmryxe2ps', name: 'Google Gemini(PaLM) Api account' },
 };
+const WEBHOOK_CRED = {
+  httpHeaderAuth: { id: 'portofolioToken1', name: 'Portofolio webhook token' },
+};
 const GMAIL_CRED = { gmailOAuth2: { id: '2oer50BZ7t1Mfj85', name: 'Gmail account' } };
 
 /**
@@ -171,20 +174,19 @@ const kondisi = (leftValue, operator, rightValue) => ({
 });
 
 // ─────────────────────────────────────────────── 1. terima & publish ke website
-// TANPA autentikasi, atas permintaan. Konsekuensinya nyata: siapa pun yang tahu
-// alamat ini bisa menulis artikel ke website dan memicu posting ke LinkedIn dan
-// Instagram. Yang menjaganya sekarang cuma kerahasiaan URL-nya, dan `portofolio`
-// itu gampang ditebak — ganti `path` jadi acak (mis. `portofolio-a7f3k9x2`) kalau
-// mau pengamanan tanpa membuat credential Header Auth.
+// Header `X-Portofolio-Token` wajib: tanpa token yang benar n8n membalas 403. Berlaku
+// juga untuk Portofolio Ulang, yang menyalin node ini.
 N('Webhook', 'n8n-nodes-base.webhook', 2.1, [-720, 300], {
   httpMethod: 'POST',
   path: 'portofolio',
+  authentication: 'headerAuth',
   // Membalas lewat node Respond, bukan langsung: GitHub Actions jadi tetap menerima
   // status asli publish website, sementara cabang sosmed berjalan setelahnya.
   responseMode: 'responseNode',
   options: {},
 }, {
   webhookId: '7df7abbe-8eb6-43b7-9b47-5061592604aa',
+  credentials: WEBHOOK_CRED,
 });
 
 // includeOtherFields: body dari webhook harus tetap lewat ke node di bawahnya.

@@ -5,6 +5,7 @@
       "parameters": {
         "httpMethod": "POST",
         "path": "portofolio",
+        "authentication": "headerAuth",
         "responseMode": "responseNode",
         "options": {}
       },
@@ -16,7 +17,13 @@
       ],
       "id": "Webhook",
       "name": "Webhook",
-      "webhookId": "7df7abbe-8eb6-43b7-9b47-5061592604aa"
+      "webhookId": "7df7abbe-8eb6-43b7-9b47-5061592604aa",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "portofolioToken1",
+          "name": "Portofolio webhook token"
+        }
+      }
     },
     {
       "parameters": {

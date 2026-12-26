@@ -176,11 +176,15 @@ test("webhook POST dan membalas lewat Respond node", () => {
   assert.equal(w.parameters.path, "portofolio");
   // responseNode: GitHub Actions tetap menerima status asli publish website.
   assert.equal(w.parameters.responseMode, "responseNode");
-  // Tanpa autentikasi, atas permintaan. Dikunci di sini supaya kalau suatu saat
-  // headerAuth dinyalakan lagi, credential-nya tidak lupa ikut dipasang — node
-  // dengan authentication tapi tanpa credentials gagal di eksekusi pertama.
-  if (w.parameters.authentication) {
-    assert.ok(w.credentials, "authentication menyala tapi credentials kosong");
+});
+
+test("kedua webhook menolak kiriman tanpa token", () => {
+  for (const berkas of ["portofolio-publish.json", "portofolio-ulang.json"]) {
+    const { nodes } = JSON.parse(fs.readFileSync(new URL(berkas, import.meta.url), "utf8"));
+    const w = nodes.find((n) => n.name === "Webhook");
+    assert.equal(w.parameters.authentication, "headerAuth", berkas);
+    // authentication tanpa credentials gagal di eksekusi pertama.
+    assert.ok(w.credentials?.httpHeaderAuth?.id, berkas);
   }
 });
 

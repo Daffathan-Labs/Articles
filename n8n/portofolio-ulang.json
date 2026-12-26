@@ -5,6 +5,7 @@
       "parameters": {
         "httpMethod": "POST",
         "path": "portofolio-ulang",
+        "authentication": "headerAuth",
         "responseMode": "responseNode",
         "options": {}
       },
@@ -16,7 +17,13 @@
       ],
       "id": "Webhook",
       "name": "Webhook",
-      "webhookId": "3c9d5f81-2a47-4e60-9b8d-7f1a2c3e4d55"
+      "webhookId": "3c9d5f81-2a47-4e60-9b8d-7f1a2c3e4d55",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "portofolioToken1",
+          "name": "Portofolio webhook token"
+        }
+      }
     },
     {
       "parameters": {
