@@ -26,17 +26,16 @@ tabel status yang perlu dijaga — git sudah menyimpan informasi itu.
 | Secret | Wajib? | Isi |
 |---|---|---|
 | `WEBHOOK_URL` | ya | `https://workflow.daffathan-labs.my.id/webhook/portofolio` |
-| `WEBHOOK_TOKEN` | tidak | hanya kalau Header Auth dinyalakan di node `Webhook` |
+| `N8N_WEBHOOK_TOKEN` | ya | token yang sama dengan kredensial `Portofolio webhook token` di n8n |
 
 Namanya harus **persis** `WEBHOOK_URL`. Salah nama tidak bikin Action gagal di tempat
 yang benar: `secrets.X` yang tidak ada berubah jadi string kosong, dan yang muncul cuma
 "WEBHOOK_URL kosong".
 
-> **Webhook-nya sekarang tanpa autentikasi**, sesuai permintaan. Artinya siapa pun yang
-> tahu alamatnya bisa menulis artikel ke website dan memicu posting ke LinkedIn dan
-> Instagram. Yang menjaganya cuma kerahasiaan URL, dan `portofolio` gampang ditebak.
-> Cara termurah menutupnya tanpa membuat credential: ganti `path` di node Webhook jadi
-> acak (`portofolio-a7f3k9x2`), lalu perbarui secret `WEBHOOK_URL`.
+> **Webhook-nya wajib membawa header `X-Portofolio-Token`.** Di n8n: Credentials → Header
+> Auth, name `X-Portofolio-Token`, value token acak (`openssl rand -hex 24`), lalu pilih
+> kredensial itu di node Webhook `Portofolio Publish` dan `Portofolio Ulang`. Tanpa token
+> yang benar n8n membalas 403.
 
 `NESTJS_API_URL` dan `NESTJS_API_KEY` sudah tidak dipakai Action — pindah jadi env var
 n8n di langkah 3. Boleh dihapus dari repo setelah pipeline barunya terbukti jalan.
