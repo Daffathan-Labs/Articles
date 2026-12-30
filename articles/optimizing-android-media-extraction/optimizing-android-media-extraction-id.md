@@ -1,10 +1,13 @@
 <!-- title: Optimasi Penarikan Thumbnail Android: Dari Error Syntax ke Parallel Export -->
 <!-- excerpt: Belajar cara mengatasi IllegalArgumentException pada MediaStore Android dan mempercepat penarikan thumbnail menggunakan xargs parallel di device shell. -->
+<!-- image: https://raw.githubusercontent.com/Daffathan-Labs/Articles/main/articles/optimizing-android-media-extraction/hero.jpg -->
 <!-- date: 2026-12-28 -->
 <!-- posting_date: 2026-12-28 -->
 <!-- tags: Android, ADB, MediaStore, xargs, Performance -->
 
 # Optimasi Penarikan Thumbnail Android: Dari Error Syntax ke Parallel Export
+
+<img width="800" alt="Optimasi Penarikan Thumbnail Android: Dari Error Syntax ke Parallel Export" src="https://raw.githubusercontent.com/Daffathan-Labs/Articles/main/articles/optimizing-android-media-extraction/hero.jpg" />
 
 Aku sempat mengalami kendala waktu mencoba mengambil metadata video dari Android menggunakan ADB *content query*. Rencananya sederhana: aku ingin mengambil thumbnail video dari MediaStore, tapi ternyata kenyataannya tidak semulus itu.
 
