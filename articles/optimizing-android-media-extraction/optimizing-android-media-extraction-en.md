@@ -1,10 +1,13 @@
 <!-- title: Optimizing Android Thumbnail Extraction: From Syntax Errors to Parallel Export -->
 <!-- excerpt: Learn how to fix IllegalArgumentException in Android MediaStore and speed up thumbnail extraction using xargs parallel in the device shell. -->
+<!-- image: https://raw.githubusercontent.com/Daffathan-Labs/Articles/main/articles/optimizing-android-media-extraction/hero.jpg -->
 <!-- date: 2026-12-28 -->
 <!-- posting_date: 2026-12-28 -->
 <!-- tags: Android, ADB, MediaStore, xargs, Performance -->
 
 # Optimizing Android Thumbnail Extraction: From Syntax Errors to Parallel Export
+
+<img width="800" alt="Optimizing Android Thumbnail Extraction: From Syntax Errors to Parallel Export" src="https://raw.githubusercontent.com/Daffathan-Labs/Articles/main/articles/optimizing-android-media-extraction/hero.jpg" />
 
 I ran into some trouble while trying to get video metadata from Android using ADB `content query`. My plan was simple: I wanted to get video thumbnails from MediaStore, but it didn't go as smoothly as expected.
 
