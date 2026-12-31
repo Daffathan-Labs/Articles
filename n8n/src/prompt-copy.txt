@@ -24,7 +24,7 @@ YANG HARUS DIHASILKAN
    Baris pertama adalah hook berdiri sendiri, maksimal 12 kata, tanpa hashtag.
    Lalu 2-4 paragraf pendek (maksimal 3 kalimat masing-masing), dipisah baris kosong.
    Isinya satu sudut pandang atau satu pelajaran nyata dari artikel — bukan ringkasan daftar isi.
-   Tutup dengan baris berisi persis: {{ $('Siapkan brief').first().json.url_en }}
+   Tutup dengan baris berisi persis: {{ $('Siapkan brief').first().json.link_linkedin }}
    Tanpa hashtag di linkedin_caption. Tanpa "link in comments".
 
 2. ig_caption — BAHASA INDONESIA, 30-60 kata. PENDEK, dan ini disengaja.
@@ -40,7 +40,7 @@ YANG HARUS DIHASILKAN
    punya ruang untuk bercerita: konteks masalahnya, apa yang dicoba, apa hasilnya.
    Bukan ig_caption yang dipanjangkan — sudut pandangnya boleh sama, tapi kalimatnya
    ditulis ulang. Dipisah baris kosong tiap 2-3 kalimat.
-   Tutup dengan baris persis: Baca lengkapnya: {{ $('Siapkan brief').first().json.url_id }}
+   Tutup dengan baris persis: Baca lengkapnya: {{ $('Siapkan brief').first().json.link_fb }}
    Tanpa hashtag di fb_caption.
 
 4. hashtags — MAKSIMAL 5 hashtag, huruf kecil semua, relevan dengan tag artikel.

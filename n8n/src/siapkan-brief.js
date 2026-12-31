@@ -50,6 +50,14 @@ if (!urlEn || !urlId) {
   );
 }
 
+// Tautan yang ditulis ke CAPTION diberi UTM per platform. Tanpa itu, klik dari aplikasi
+// LinkedIn/Facebook di HP sering masuk Google Analytics sebagai "Direct" (aplikasinya
+// tidak mengirim referrer), jadi tidak kelihatan postingan mana yang membawa pembaca.
+// `url_en`/`url_id` sengaja tetap polos: dipakai e-mail dan slide, bukan untuk diklik
+// dari sosmed. Instagram tidak perlu: tautan di caption IG tidak bisa diklik.
+const utm = (u, sumber) =>
+  `${u}${u.includes('?') ? '&' : '?'}utm_source=${sumber}&utm_medium=social&utm_campaign=n8n_publish`;
+
 // Teks polos dari HTML: cukup sebagai bahan brief dan jauh lebih hemat token
 // daripada mengirim markup Tailwind hasil autoCleanHtml.
 const teks = String(utama.content || '')
@@ -84,6 +92,8 @@ return [{
     teks,
     url_en: urlEn,
     url_id: urlId,
+    link_linkedin: utm(urlEn, 'linkedin'),
+    link_fb: utm(urlId, 'facebook'),
     cover,
     // Dipakai cabang commit balik. `repo` dari GITHUB_REPOSITORY, `berkas_md` dari
     // pembacaan folder di publish.js — dua-duanya metadata pipeline di level atas
